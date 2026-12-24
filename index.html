@@ -531,7 +531,7 @@ const APP = {
   logo:[tx('Mazmorras','Dungeons','مغارات'),tx('Fracciones','Fractions','الكسور')],
   lema:tx('Derrota a los monstruos con fracciones','Beat the monsters with fractions','غلب الوحوش بالكسور'),
   frases:[tx('¡A la aventura! ⚔️','Adventure time! ⚔️','يلاه للمغامرة! ⚔️'),tx('Parte en partes iguales 🍕','Cut into equal parts 🍕','قسم أجزاء متساوية 🍕')],
-  usuarios:false, abiertas:1, palabra:tx('Mazmorra','Dungeon','المغارة'), unaPalabra:tx('una mazmorra','a dungeon','مغارة'),
+  usuarios:false, abiertas:5,   /* todo abierto: para explicar en la PDI */ palabra:tx('Mazmorra','Dungeon','المغارة'), unaPalabra:tx('una mazmorra','a dungeon','مغارة'),
   botones:[{t:tx('Salón','Hall of Fame','قاعة الأبطال'),p:'salon',emoji:'🏆',cls:'btn-oro'}],
   secciones:[
     {nombre:tx('Cueva de las Porciones','Cave of Slices','كهف الأجزاء'),concepto:tx('Leer y escribir fracciones','Read and write fractions','قراءة وكتابة الكسور'),tema:'volcan',emoji:'🍕',retos:5,
@@ -889,10 +889,6 @@ const ACCIONES = {
     catch(e){ s.env=''; toast(T(tx('No se ha podido enviar','Could not send','ما تصيفطش'))); }
     if(G===g&&s.fase==='victoria') repinta();
   },
-  /* el monstruo final solo se abre con las cuatro pruebas hechas */
-  reto(b){ const n=+b.dataset.n, i=+b.dataset.i;
-    if(i===4&&!S.prog[n].s.slice(0,4).every(v=>v>0)){ SND.fx('error'); toast(T(tx('Antes supera las 4 pruebas','Pass the 4 trials first','دوز 4 الامتحانات هوما الأولين'))); return; }
-    SND.fx('pop'); ir('reto',{n,idx:i}); },
   salonN(b){ SND.fx('tap'); ir('salon',{n:+b.dataset.n},true); },
   /* Chromebook compartidos: empezar de cero sin heredar el progreso de otro */
   nueva(){ ventana({titulo:esc(T(tx('¿Nueva partida?','New game?','لعبة جديدة؟'))),html:`<p>${esc(T(tx('Se borra el progreso de este equipo.','This erases the progress on this device.','غادي يتمسح التقدم من هاد الجهاز.')))}</p>`,
