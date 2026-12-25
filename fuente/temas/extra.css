@@ -1,0 +1,35 @@
+
+/* temas 9–12 */
+.opc.una{grid-template-columns:1fr}
+.opc.una .btn{min-height:52px;font-size:1.05rem;line-height:1.25}
+.opc .btn .vis{max-width:110px;margin:0 auto}
+.tabla{border-collapse:collapse;margin:6px auto;font-weight:800;background:#fff;color:#2b2150}
+.tabla th,.tabla td{border:2px solid #c9bfff;padding:4px 14px;text-align:center}
+.tabla th{background:#ece8ff}
+.cadena{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:1.5rem;font-weight:900;direction:ltr}
+.cadena span{background:#fff3d6;border:3px solid #b7791f;border-radius:12px;padding:2px 10px;color:#2b2150;min-width:2.4em;text-align:center}
+@media(max-width:859px){
+ .opc.una .btn{min-height:44px;font-size:.98rem}
+ .tabla th,.tabla td{padding:1px 9px;font-size:.9rem}
+ .cadena{font-size:1.2rem}
+ .opc .btn .vis{max-height:8vh}
+}
+@media(max-width:859px) and (max-height:720px){
+ .reto:has(.una,.k-orden,.k-toca) .escena{display:none}
+}
+@media(min-width:860px) and (max-height:720px){ .tarea.k-tecla .vis{max-height:13vh} }
+.opc .btn .vis{background:#fff;border-radius:10px;max-width:130px;width:100%}
+.tarea.k-toca .vis{max-height:44vh;max-width:380px}
+@media(max-width:859px){
+ .opc .btn .vis{max-height:11vh}
+ .tarea.k-toca .vis{max-height:42vh}
+ .tarea.k-tecla .vis.rej{max-height:21vh}
+ .tarea.k-tecla .teclado .btn{min-height:36px}
+}
+@media(min-width:860px) and (max-height:720px){
+ .tarea.k-toca .vis{max-height:46vh}
+ .tarea.k-tecla .vis.rej{max-height:19vh}
+ .tarea.k-tecla .teclado .btn{min-height:36px}.tarea.k-tecla .campo-n{min-height:36px}
+ .opc .btn .vis{max-height:11vh}
+}
+@media(min-width:860px) and (max-height:720px){ .tarea.k-tecla .vis.rej{max-height:16vh} }
