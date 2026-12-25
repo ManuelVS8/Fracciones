@@ -33,3 +33,5 @@
  .opc .btn .vis{max-height:11vh}
 }
 @media(min-width:860px) and (max-height:720px){ .tarea.k-tecla .vis.rej{max-height:16vh} }
+@media(min-width:860px) and (max-height:720px){ .tarea.k-opc .vis{max-height:16vh} .tarea .opc.una{gap:8px} .tarea .opc.una .btn{min-height:42px} }
+.vis.rej text{font-size:19px}

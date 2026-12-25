@@ -13,3 +13,4 @@ const lin=(x1,y1,x2,y2,c,g,extra)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="$
 const pto=(x,y,c,r)=>`<circle cx="${x}" cy="${y}" r="${r||5}" fill="${c||'#27435e'}"/>`;
 const rot=(x,y,s,c)=>`<text x="${x}" y="${y}"${c?` style="fill:${c}"`:''}>${s}</text>`;
 const zona=(v,x,y,r)=>`<circle data-acc="toca" data-v="${v}" cx="${x}" cy="${y}" r="${r||18}" fill="#ffd23f" fill-opacity=".45" stroke="#b7791f" stroke-width="2"/>`;
+const pol=(cx,cy,r,a)=>[+(cx+r*Math.cos(a*Math.PI/180)).toFixed(1),+(cy-r*Math.sin(a*Math.PI/180)).toFixed(1)];

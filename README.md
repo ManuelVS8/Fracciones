@@ -5,5 +5,6 @@
 - Tema 7, longitud y tiempo: https://manuelvs8.github.io/Fracciones/tema7/
 - Tema 8, masa y capacidad: https://manuelvs8.github.io/Fracciones/tema8/
 - Tema 9, ángulos y movimientos: https://manuelvs8.github.io/Fracciones/tema9/
+- Tema 10, figuras, perímetro y área: https://manuelvs8.github.io/Fracciones/tema10/
 
-Fuente de los temas 6–9 en `fuente/temas/` (`./build.sh tema6`).
+Fuente de los temas 6–10 en `fuente/temas/` (`./build.sh tema6`).

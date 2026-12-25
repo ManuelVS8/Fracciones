@@ -11,7 +11,6 @@ const TEMA={hoja:'Angulos'};
 const NOM={agudo:tx('Agudo','Acute','حادة'),recto:tx('Recto','Right','قائمة'),obtuso:tx('Obtuso','Obtuse','منفرجة'),llano:tx('Llano','Straight','مستقيمة'),completo:tx('Completo','Full','كاملة')};
 const P_CL=tx('Recto 90°. Agudo, menos de 90°. Obtuso, entre 90° y 180°. Llano 180°. Completo 360°.','Right 90°. Acute, less than 90°. Obtuse, between 90° and 180°. Straight 180°. Full 360°.','القائمة 90°. الحادة قل من 90°. المنفرجة بين 90° و180°. المستقيمة 180°. الكاملة 360°.');
 const tipoDe=a=>a<90?'agudo':a===90?'recto':a<180?'obtuso':a===180?'llano':'completo';
-const pol=(cx,cy,r,a)=>[+(cx+r*Math.cos(a*Math.PI/180)).toFixed(1),+(cy-r*Math.sin(a*Math.PI/180)).toFixed(1)];
 const rayo=(cx,cy,r,a,c,g)=>lin(cx,cy,...pol(cx,cy,r,a),c,g);
 const arco=(cx,cy,r,a,b,c)=>{ if(b-a>=360) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" fill-opacity=".35"/>`; const [x1,y1]=pol(cx,cy,r,a), [x2,y2]=pol(cx,cy,r,b); return `<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 ${b-a>180?1:0} 0 ${x2} ${y2}Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`; };
 /* ángulo de a grados girado gi */
