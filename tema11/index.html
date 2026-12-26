@@ -578,6 +578,10 @@ button.chip.nueva{border:0;cursor:pointer;font:inherit;font-weight:700;min-heigh
 .tarea.k-tecla .ley+svg.vis.rej{max-height:20vh}
 @media(min-width:860px) and (max-height:720px){ .tarea.k-tecla .ley+svg.vis.rej{max-height:16vh} }
 @media(max-width:400px) and (max-height:700px){ .tarea.k-tecla .ley+svg.vis.rej{max-height:15vh} }
+@media(max-width:400px) and (max-height:700px){ .tarea.k-tecla .reto-t:not(.ley)+svg.vis.rej{max-height:18vh} }
+.tarea.k-tecla .vis.cpo{max-height:22vh}
+@media(min-width:860px) and (max-height:720px){ .tarea.k-tecla .vis.cpo{max-height:16vh} }
+@media(max-width:400px) and (max-height:700px){ .tarea.k-tecla .vis.cpo{max-height:16vh} }
 
 </style>
 </head>
@@ -643,14 +647,23 @@ const PIR={3:tx('Pirámide triangular','Triangular pyramid','هرم ثلاثي')
 const RED={cil:tx('Cilindro','Cylinder','أسطوانة'),cono:tx('Cono','Cone','مخروط'),esf:tx('Esfera','Sphere','كرة')};
 const aplast=(n,cy)=>[...Array(n).keys()].map(i=>{ const a=(i*360/n+(n===4?30:n===6?10:105))*Math.PI/180; return [+(100+70*Math.cos(a)).toFixed(1),+(cy+24*Math.sin(a)).toFixed(1)]; });
 const poli=(P,f,extra)=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="#8a4b12" stroke-width="2.5" stroke-linejoin="round" ${extra||''}/>`;
-/* caras visibles: las laterales de delante y la base de arriba */
-const prisma=n=>{ const A=aplast(n,45), B=aplast(n,135); let s=''; A.forEach((a,i)=>{ const j=(i+1)%n; if(A[i][1]+A[j][1]>=89) s+=poli([A[i],A[j],B[j],B[i]],i%2?'#f2b96f':'#ffd9a8'); }); return s+poli(A,'#ffecd0'); };
-const piramide=n=>{ const B=aplast(n,135), v=[100,14]; let s=poli(B,'#e8a55a'); B.forEach((a,i)=>{ const j=(i+1)%n; if(B[i][1]+B[j][1]>=269) s+=poli([B[i],B[j],v],i%2?'#f2b96f':'#ffd9a8'); }); return s; };
-const redondo=k=>k==='cil'?'<path d="M40 40v90a60 20 0 0 0 120 0V40z" fill="#9fd3ff" stroke="#27435e" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="20" fill="#d6edff" stroke="#27435e" stroke-width="3"/>':k==='cono'?'<path d="M100 15L40 132a60 20 0 0 0 120 0z" fill="#ffc36b" stroke="#8a4b12" stroke-width="3"/><path d="M40 132a60 20 0 0 1 120 0" fill="none" stroke="#8a4b12" stroke-width="2" stroke-dasharray="6 5"/>':'<circle cx="100" cy="82" r="68" fill="#b7e38a" stroke="#3f7a1f" stroke-width="3"/><ellipse cx="100" cy="82" rx="68" ry="20" fill="none" stroke="#3f7a1f" stroke-width="2" stroke-dasharray="6 5"/><circle cx="76" cy="54" r="12" fill="#fff" opacity=".6"/>';
+/* cuerpos transparentes: se ve la base entera; las aristas de detrás van en discontinuo */
+const cara3=(P,f,o)=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${f}" fill-opacity="${o}"/>`;
+const arista=(a,b,vista,c)=>`<path d="M${a}L${b}" fill="none" stroke="${c||'#8a4b12'}" stroke-width="${vista?3:2.2}" stroke-linecap="round" ${vista?'':'stroke-dasharray="5 6"'}/>`;
+const BASE='#3f8cff';
+const prisma=n=>{ const A=aplast(n,45), B=aplast(n,135), del=A.map((a,i)=>a[1]+A[(i+1)%n][1]>=89); let f=cara3(B,BASE,.4), l='';
+  A.forEach((a,i)=>{ const j=(i+1)%n; f+=cara3([A[i],A[j],B[j],B[i]],i%2?'#f2a04f':'#ffc98a',.22); });
+  A.forEach((a,i)=>{ const j=(i+1)%n; l+=arista(B[i],B[j],del[i])+arista(A[i],B[i],del[i]||del[(i+n-1)%n])+arista(A[i],A[j],true); });
+  return f+cara3(A,BASE,.22)+l; };
+const piramide=n=>{ const B=aplast(n,135), v=[100,14], del=B.map((a,i)=>a[1]+B[(i+1)%n][1]>=269); let f=cara3(B,BASE,.45), l='';
+  B.forEach((a,i)=>{ const j=(i+1)%n; f+=cara3([B[i],B[j],v],i%2?'#f2a04f':'#ffc98a',.22); });
+  B.forEach((a,i)=>{ const j=(i+1)%n; l+=arista(B[i],B[j],del[i])+arista(B[i],v,del[i]||del[(i+n-1)%n]); });
+  return f+l; };
+const redondo=k=>k==='cil'?'<ellipse cx="100" cy="130" rx="60" ry="20" fill="#3f8cff" fill-opacity=".4"/><path d="M40 40v90a60 20 0 0 0 120 0V40z" fill="#9fd3ff" fill-opacity=".25"/><path d="M40 130a60 20 0 0 1 120 0" fill="none" stroke="#27435e" stroke-width="2.2" stroke-dasharray="5 6"/><path d="M40 40v90a60 20 0 0 0 120 0V40" fill="none" stroke="#27435e" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="20" fill="#3f8cff" fill-opacity=".22" stroke="#27435e" stroke-width="3"/>':k==='cono'?'<ellipse cx="100" cy="132" rx="60" ry="20" fill="#3f8cff" fill-opacity=".4"/><path d="M100 15L40 132a60 20 0 0 0 120 0z" fill="#ffc36b" fill-opacity=".25"/><path d="M40 132a60 20 0 0 1 120 0" fill="none" stroke="#8a4b12" stroke-width="2.2" stroke-dasharray="5 6"/><path d="M100 15L40 132a60 20 0 0 0 120 0z" fill="none" stroke="#8a4b12" stroke-width="3" stroke-linejoin="round"/>':'<circle cx="100" cy="82" r="68" fill="#b7e38a" fill-opacity=".35" stroke="#3f7a1f" stroke-width="3"/><path d="M32 82a68 20 0 0 1 136 0" fill="none" stroke="#3f7a1f" stroke-width="2.2" stroke-dasharray="5 6"/><path d="M32 82a68 20 0 0 0 136 0" fill="none" stroke="#3f7a1f" stroke-width="3"/><circle cx="76" cy="54" r="12" fill="#fff" opacity=".6"/>';
 const cuerpo=s=>svg(200,166,s,230);
 const nombres=(tabla,dib,pista)=>({nuevo(){ const n=ent(3,6); return {n,o:barajar([n,...barajar([3,4,5,6].filter(x=>x!==n)).slice(0,3)])}; }, ver:q=>elige(t('¿Cómo se llama?','What is it called?','شنو سميتو؟'),q.o.map(n=>({h:esc(T(tabla[n])),ok:n===q.n})),pista,cuerpo(dib(q.n)),'una')});
 const CUE=[tx('¿Cuántas caras tiene en total?','How many faces in total?','شحال من وجه فالمجموع؟'),tx('¿Cuántos vértices tiene?','How many vertices?','شحال من رأس؟'),tx('¿Cuántas aristas tiene?','How many edges?','شحال من حرف؟')];
-const cuentas=(dib,f,pista,tabla)=>({nuevo(){ return {n:ent(3,6),c:azar(3)}; }, ver:q=>escribe(`${esc(T(tabla[q.n]))}. ${esc(T(CUE[q.c]))}`,[{v:f(q.n)[q.c]}],pista,cuerpo(dib(q.n)))});
+const cuentas=(dib,f,pista,tabla)=>({nuevo(){ return {n:ent(3,6),c:azar(3)}; }, ver:q=>escribe(`${esc(T(tabla[q.n]))}. ${esc(T(CUE[q.c]))}`,[{v:f(q.n)[q.c]}],pista,svg(200,166,dib(q.n),300,' cpo'))});
 const P_PR=tx('Prisma: 2 bases iguales y caras laterales rectangulares (paralelogramos). El nombre lo da la base.','Prism: 2 equal bases and parallelogram side faces. The base gives the name.','الموشور: جوج قواعد قد قد والأوجه الجانبية متوازيات أضلاع. السمية من القاعدة.');
 const P_PI=tx('Pirámide: 1 base y caras laterales triangulares que se juntan en la punta.','Pyramid: 1 base and triangular side faces meeting at the top.','الهرم: قاعدة وحدة وأوجه جانبية مثلثة كتلاقى فالراس.');
 
@@ -659,7 +672,7 @@ TIPOS.pri_nom=nombres(PRI,prisma,P_PR);
 TIPOS.pri_cuenta=cuentas(prisma,n=>[n+2,2*n,3*n],tx('Base de n lados: n + 2 caras, 2 × n vértices y 3 × n aristas.','Base with n sides: n + 2 faces, 2 × n vertices and 3 × n edges.','قاعدة فيها n أضلاع: n + 2 أوجه، 2 × n رؤوس، 3 × n أحرف.'),PRI);
 TIPOS.pri_toca={nuevo(){ return {q:uno(['base','lat','ari','ver'])}; }, ver:q=>{ const NOM4={base:tx('la base','the base','القاعدة'),lat:tx('una cara lateral','a side face','وجه جانبي'),ari:tx('una arista','an edge','حرف'),ver:tx('un vértice','a vertex','رأس')};
   const orden=['base','lat','ari','ver'];
-  return {titulo:`${t('Toca','Tap','ورك على')} ${esc(T(NOM4[q.q]))}`,vis:svg(200,170,poli([[40,55],[130,55],[130,140],[40,140]],'#ffd9a8')+poli([[40,55],[75,22],[165,22],[130,55]],'#ffecd0')+poli([[130,55],[165,22],[165,107],[130,140]],'#f2b96f')+zona(0,103,38,15)+zona(1,85,97,15)+zona(2,40,100,13)+zona(3,130,140,13),300),ok:orden.indexOf(q.q),pista:tx('Cara: superficie. Arista: línea donde se juntan dos caras. Vértice: esquina. La base de arriba es una tapa.','Face: a surface. Edge: the line where two faces meet. Vertex: a corner. The base is the top lid.','الوجه: المساحة. الحرف: الخط بين جوج أوجه. الرأس: الركنة. القاعدة هي الغطا.')}; }};
+  return {titulo:`${t('Toca','Tap','ورك على')} ${esc(T(NOM4[q.q]))}`,vis:svg(200,170,cara3([[40,55],[130,55],[130,140],[40,140]],'#ffc98a',.22)+cara3([[40,55],[75,22],[165,22],[130,55]],'#3f8cff',.3)+cara3([[130,55],[165,22],[165,107],[130,140]],'#f2a04f',.3)+[[[75,107],[40,140]],[[75,107],[165,107]],[[75,107],[75,22]]].map(([a,b])=>arista(a,b,false)).join('')+[[[40,55],[130,55]],[[130,55],[130,140]],[[130,140],[40,140]],[[40,140],[40,55]],[[40,55],[75,22]],[[75,22],[165,22]],[[165,22],[130,55]],[[165,22],[165,107]],[[165,107],[130,140]]].map(([a,b])=>arista(a,b,true)).join('')+zona(0,103,38,15)+zona(1,85,97,15)+zona(2,40,100,13)+zona(3,130,140,13),300),ok:orden.indexOf(q.q),pista:tx('Cara: superficie. Arista: línea donde se juntan dos caras. Vértice: esquina. La base de arriba es una tapa.','Face: a surface. Edge: the line where two faces meet. Vertex: a corner. The base is the top lid.','الوجه: المساحة. الحرف: الخط بين جوج أوجه. الرأس: الركنة. القاعدة هي الغطا.')}; }};
 TIPOS.pri_def=banco(P_PR,[
  [tx('¿Cuántas bases tiene un prisma?','How many bases does a prism have?','شحال من قاعدة عند الموشور؟'),'2','1','3','0'],
  [tx('Un prisma con todas las caras cuadradas es un…','A prism with all square faces is a…','موشور الأوجه ديالو كلها مربعة هو…'),tx('Cubo','Cube','مكعب'),tx('Cono','Cone','مخروط'),tx('Cilindro','Cylinder','أسطوانة')],
